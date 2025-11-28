@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Challenge</title>
+    <link rel="stylesheet" href="./lib/bootstrap.min.css">
+    <link rel="stylesheet" href="./style.css">
+    
+    <script src="./lib/jquery.min.js"></script>
+    <script src="./lib/vue.global.min.js"></script>
+    <script src="./lib/vue-router.global.min.js"></script>
+    <script src="./lib/bootstrap.min.js"></script>
+
+    <script src="./data/questions.js"></script>
+    <script src="./pages/Index.js"></script>
+    <script src="./pages/Game.js"></script>
+    <script src="./pages/Leaderboard.js"></script>
+
+</head>
+<body>
+    <div id="app">
+        <div class="kontena">
+            <!-- <button class="btn btn-close  "></button> -->
+            <router-view></router-view>
+        </div>
+    </div>
+
+    <script>
+        // Konfigurasi Vue Router
+        const routes = [
+            { path: "/", name: "index", component: Index },
+            { path: "/game/:mode", name: "game", component: Game },
+            { path: "/leaderboard/:mode", name: "leaderboard", component: Leaderboard },
+        ];
+
+        const router = VueRouter.createRouter({
+            history: VueRouter.createWebHashHistory(),
+            routes,
+        });
+
+        // Cipta dan pasang aplikasi Vue
+        const app = Vue.createApp({
+            mounted() {
+                // Periksa jika ada game yang disimpan dan redirect
+                const savedGame = localStorage.getItem('autoSave');
+                if (savedGame) {
+                    const data = JSON.parse(savedGame);
+                    router.push({ name: 'game', params: { mode: data.mode } });
+                }
+            }
+        });
+
+        app.use(router);
+        app.mount("#app");
+    </script>
+</body>
+</html>

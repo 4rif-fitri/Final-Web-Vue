@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<link rel="stylesheet" href="./lib/bootstrap.min.css">
+    <link rel="stylesheet" href="./style.css">
+	<script src="./lib/bootstrap.min.js"></script>
+	<script src="./lib/jquery.min.js"></script>
+	<script src="./lib/vue.global.min.js"></script>
+	<script src="./lib/vue-router.global.min.js"></script>
+
+	<script src="./soalan.js"></script>
+
+	<script src="./pages/Game.js"></script>
+	<script src="./pages/Index.js"></script>
+	<script src="./pages/Leaderboard.js"></script>
+
+</head>
+<body>
+	<div id="app">
+		<div class="kontena">
+
+			<router-view></router-view>
+		</div>
+	</div>
+
+	<script>
+
+        let routes = [
+			{path:"/"                  , name:"index"      , component:Index},
+			{path:"/game/:mode"        , name:"game"       , component:Game},
+			{path:"/leaderboard/:mode" , name:"leaderboard", component:Leaderboard},
+        ]
+
+        let router = VueRouter.createRouter({
+            history: VueRouter.createWebHashHistory(),
+            routes,
+        })
+
+        Vue.createApp({}).use(router).mount("#app");
+
+	</script>
+
+</body>
+</html>

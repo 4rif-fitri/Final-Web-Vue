@@ -1,0 +1,82 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: beige;
+}
+img{
+    pointer-events: none;
+}
+
+
+.c{
+    cursor: pointer;
+}
+.unflip{
+    background-color: rgb(170, 170, 170);
+    rotate:y 0deg;
+    transition:.2s ease-in-out
+}
+.unflip img{
+    display: none;
+}
+.flip{
+    background-color: white;
+    rotate: y 180deg;
+    transition: .2s ease-in-out;
+}
+.flip img{
+    display: block;
+}
+.match{
+    border:4px solid red;
+    cursor:not-allowed;
+}
+
+
+.backdrop{
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.dialog{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+
+.filter{
+    border: none;
+    transition: .2s ease-in-out;
+}
+.filter:hover{
+    background-color: rgba(0,0,0,0.1);
+}
+.filter.active{
+    background-color: rgba(0,0,0,0.2);
+}
+.filter.active:hover{
+    background-color: rgba(0,0,0,0.2);
+}
+
+.disabled{
+    opacity: .3 !important;
+}
+
+.hint{
+    border:4px solid rgb(84, 84, 209)
+}

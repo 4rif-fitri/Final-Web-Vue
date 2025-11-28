@@ -1,0 +1,52 @@
+.kontena{
+	background-color: lightgoldenrodyellow;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.gameContainer{
+	width: 55rem;
+	height: 30rem;
+	background-color: #fff;
+	display: grid;
+	grid-template-rows: 1fr 2rem .5fr;
+	padding: 2.5rem;
+}
+.atas{
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+}
+.bawah{
+	display: grid;
+	grid-template-columns: repeat(2,1fr);
+	grid-template-rows: repeat(2,1fr);
+	gap: 2.5rem;
+}
+.button_game{
+	text-align: left;
+}
+.button_game > button{
+	margin: .5rem;
+
+}
+.bawah > button{
+	border: 2px solid gray;
+	display: grid;
+	grid-template-columns: 1fr 3fr;
+} 
+.bawah > button *{
+	pointer-events: none;
+}
+.betul{
+	background-color: lightgreen;
+}
+.salah{
+	background-color: lightcoral;
+}
+.bar{
+	height: .7rem;
+	width: 100%;
+	border-radius: 14px;
+	background-color: blue;
+}
